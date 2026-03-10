@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>מערכת מנהל גדול - מעגל הקינים הערביים</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;900&family=Noto+Kufi+Arabic:wght@300;400;500;700;900&family=Secular+One&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Login Screen -->
+    <div id="login-screen" class="login-screen">
+        <div class="login-container">
+            <div class="login-logo">
+                <div class="logo-icon">
+                    <img src="noal-logo.png" alt="סמל הנוער העובד והלומד" class="noal-emblem">
+                </div>
+                <h1 class="login-title">
+                    <span class="title-prefix" data-he="מערכת" data-ar="نظام">מערכת</span>
+                    <span class="title-highlight" data-he="מנהל גדול" data-ar="المدير الكبير">מנהל גדול</span>
+                </h1>
+                <p class="login-subtitle" data-he="מערכת לניהול הפעילות - מעגל הקינים הערביים" data-ar="نظام إدارة النشاطات - دائرة الأعشاش العربية">מערכת לניהול הפעילות - מעגל הקינים הערביים</p>
+            </div>
+            <form id="login-form" class="login-form">
+                <div class="input-group">
+                    <label for="password" data-he="סיסמא" data-ar="كلمة المرور">סיסמא</label>
+                    <input type="password" id="password" placeholder="" autocomplete="off" required>
+                    <span id="error-msg" class="error-msg" data-he="סיסמא שגויה" data-ar="كلمة المرور خاطئة"></span>
+                </div>
+                <button type="submit" class="login-btn" data-he="כניסה" data-ar="دخول">כניסה</button>
+            </form>
+            <button id="lang-toggle-login" class="lang-toggle" onclick="toggleLanguage()">العربية</button>
+        </div>
+        <div class="login-hero">
+            <img src="hero.jpg" alt="" class="hero-image">
+        </div>
+    </div>
+
+    <!-- Portal Screen -->
+    <div id="portal-screen" class="portal-screen hidden">
+        <header class="portal-header">
+            <div class="header-content">
+                <div class="header-right">
+                    <div class="header-logo">
+                        <img src="noal-logo.png" alt="סמל נעל" class="noal-emblem-small">
+                    </div>
+                    <div class="header-text">
+                        <h1 data-he="מערכת מנהל גדול" data-ar="نظام المدير الكبير">מערכת מנהל גדול</h1>
+                        <p data-he="מעגל הקינים הערביים" data-ar="دائرة الأعشاش العربية">מעגל הקינים הערביים</p>
+                    </div>
+                </div>
+                <div class="header-left">
+                    <button id="lang-toggle-portal" class="lang-toggle-header" onclick="toggleLanguage()">العربية</button>
+                    <button id="admin-toggle-btn" class="admin-btn-header" onclick="openAdminLogin()" data-he="ניהול" data-ar="إدارة">ניהול</button>
+                    <button class="logout-btn" onclick="logout()" data-he="יציאה" data-ar="خروج">יציאה</button>
+                </div>
+            </div>
+        </header>
+
+        <main class="portal-main">
+            <h2 class="section-title" data-he="המערכות שלי" data-ar="أنظمتي">המערכות שלי</h2>
+            <div id="cards-grid" class="cards-grid">
+                <!-- Cards rendered dynamically by JS -->
+            </div>
+        </main>
+
+        <footer class="portal-footer">
+            <p data-he="הנוער העובד והלומד - מעגל הקינים הערביים" data-ar="الشبيبة العاملة والمتعلمة - دائرة الأعشاش العربية">הנוער העובד והלומד - מעגל הקינים הערביים</p>
+        </footer>
+    </div>
+
+    <!-- Admin Screen (Full Page) -->
+    <div id="admin-screen" class="admin-screen hidden">
+        <!-- Admin Login -->
+        <div id="admin-login-view" class="admin-login-wrapper">
+            <div class="login-container">
+                <div class="login-logo">
+                    <div class="logo-icon">
+                        <img src="noal-logo.png" alt="סמל הנוער העובד והלומד" class="noal-emblem">
+                    </div>
+                    <h1 class="login-title" data-he="כניסת מנהל" data-ar="دخول المدير">כניסת מנהל</h1>
+                    <p class="login-subtitle" data-he="ניהול קישורים ומערכות" data-ar="إدارة الروابط والأنظمة">ניהול קישורים ומערכות</p>
+                </div>
+                <form id="admin-login-form" class="login-form">
+                    <div class="input-group">
+                        <label for="admin-password" data-he="סיסמת מנהל" data-ar="كلمة مرور المدير">סיסמת מנהל</label>
+                        <input type="password" id="admin-password" autocomplete="off" required>
+                        <span id="admin-error-msg" class="error-msg" data-he="סיסמא שגויה" data-ar="كلمة المرور خاطئة"></span>
+                    </div>
+                    <button type="submit" class="login-btn" data-he="כניסה לניהול" data-ar="دخول الإدارة">כניסה לניהול</button>
+                </form>
+                <button class="lang-toggle" onclick="backToPortal()" data-he="חזרה לפורטל" data-ar="العودة للبوابة" style="margin-top:16px">חזרה לפורטל</button>
+            </div>
+        </div>
+
+        <!-- Admin Panel (Full Page) -->
+        <div id="admin-panel-view" class="hidden">
+            <header class="portal-header admin-header-bg">
+                <div class="header-content">
+                    <div class="header-right">
+                        <div class="header-logo">
+                            <img src="noal-logo.png" alt="סמל נעל" class="noal-emblem-small">
+                        </div>
+                        <div class="header-text">
+                            <h1 data-he="ניהול קישורים" data-ar="إدارة الروابط">ניהול קישורים</h1>
+                            <p data-he="הוספה, עריכה ומחיקה של מערכות" data-ar="إضافة وتعديل وحذف الأنظمة">הוספה, עריכה ומחיקה של מערכות</p>
+                        </div>
+                    </div>
+                    <div class="header-left">
+                        <button id="lang-toggle-admin" class="lang-toggle-header" onclick="toggleLanguage()">العربية</button>
+                        <button class="logout-btn" onclick="backToPortal()" data-he="חזרה לפורטל" data-ar="العودة للبوابة">חזרה לפורטל</button>
+                    </div>
+                </div>
+            </header>
+
+            <main class="admin-main">
+                <section class="admin-section admin-add-card">
+                    <h2 data-he="הוספת קישור חדש" data-ar="إضافة رابط جديد">הוספת קישור חדש</h2>
+                    <form id="add-link-form">
+                        <div class="admin-form-row">
+                            <div class="input-group">
+                                <label data-he="שם בעברית" data-ar="الاسم بالعبرية">שם בעברית</label>
+                                <input type="text" id="new-name-he" required>
+                            </div>
+                            <div class="input-group">
+                                <label data-he="שם בערבית" data-ar="الاسم بالعربية">שם בערבית</label>
+                                <input type="text" id="new-name-ar" required dir="rtl">
+                            </div>
+                        </div>
+                        <div class="admin-form-row">
+                            <div class="input-group">
+                                <label data-he="תיאור בעברית" data-ar="الوصف بالعبرية">תיאור בעברית</label>
+                                <input type="text" id="new-desc-he" required>
+                            </div>
+                            <div class="input-group">
+                                <label data-he="תיאור בערבית" data-ar="الوصف بالعربية">תיאור בערבית</label>
+                                <input type="text" id="new-desc-ar" required dir="rtl">
+                            </div>
+                        </div>
+                        <div class="input-group">
+                            <label data-he="כתובת URL" data-ar="عنوان URL">כתובת URL</label>
+                            <input type="url" id="new-url" required dir="ltr" placeholder="https://...">
+                        </div>
+                        <div class="input-group">
+                            <label data-he="תמונה או לוגו (כתובת URL של תמונה - לא חובה)" data-ar="صورة أو شعار (عنوان URL للصورة - اختياري)">תמונה או לוגו (כתובת URL של תמונה - לא חובה)</label>
+                            <input type="url" id="new-image" dir="ltr" placeholder="https://example.com/logo.png">
+                            <small class="input-hint" data-he="אם תוסיף תמונה, היא תופיע במקום האייקון" data-ar="إذا أضفت صورة، ستظهر بدلاً من الأيقونة">אם תוסיף תמונה, היא תופיע במקום האייקון</small>
+                        </div>
+                        <div class="input-group">
+                            <label data-he="צבע הכרטיסיה" data-ar="لون البطاقة">צבע הכרטיסיה</label>
+                            <div class="color-picker" id="color-picker"></div>
+                        </div>
+                        <div class="input-group">
+                            <label data-he="אייקון (אם אין תמונה)" data-ar="أيقونة (إذا لم تكن هناك صورة)">אייקון (אם אין תמונה)</label>
+                            <div class="icon-picker" id="icon-picker"></div>
+                        </div>
+                        <div class="input-group">
+                            <label data-he="תצוגה מקדימה" data-ar="معاينة">תצוגה מקדימה</label>
+                            <div id="card-preview" class="card-preview-wrapper">
+                                <div class="card card-preview">
+                                    <div class="card-icon" id="preview-icon"></div>
+                                    <h3 class="card-title" id="preview-title" data-he="שם המערכת" data-ar="اسم النظام">שם המערכת</h3>
+                                    <p class="card-desc" id="preview-desc" data-he="תיאור המערכת" data-ar="وصف النظام">תיאור המערכת</p>
+                                </div>
+                            </div>
+                        </div>
+                        <button type="submit" class="login-btn add-btn" data-he="הוסף קישור" data-ar="أضف رابط">הוסף קישור</button>
+                    </form>
+                </section>
+                <section class="admin-section">
+                    <h2 data-he="קישורים קיימים" data-ar="الروابط الحالية">קישורים קיימים</h2>
+                    <div id="admin-links-list" class="admin-links-list"></div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
