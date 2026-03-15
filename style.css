@@ -366,10 +366,17 @@ body.ar .title-highlight {
 
 .portal-main {
     flex: 1;
-    max-width: 1200px;
+    max-width: 1400px;
     margin: 0 auto;
     padding: 40px 24px;
     width: 100%;
+}
+
+.portal-columns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: start;
 }
 
 .section-title {
@@ -377,6 +384,156 @@ body.ar .title-highlight {
     font-weight: 700;
     color: var(--gray-900);
     margin-bottom: 28px;
+}
+
+/* ============================================
+   Documents Section
+   ============================================ */
+
+.docs-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.doc-card {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px 20px;
+    background: var(--white);
+    border-radius: var(--radius);
+    border: 1px solid var(--gray-100);
+    box-shadow: var(--shadow-sm);
+    text-decoration: none;
+    color: inherit;
+    transition: var(--transition);
+}
+
+.doc-card:hover {
+    border-color: var(--gray-200);
+    box-shadow: var(--shadow-md);
+    transform: translateY(-2px);
+}
+
+.doc-card-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.doc-card-icon svg {
+    width: 24px;
+    height: 24px;
+}
+
+.doc-card-icon img {
+    width: 48px;
+    height: 48px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.doc-card-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.doc-card-name {
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: var(--gray-900);
+    margin-bottom: 2px;
+}
+
+.doc-card-desc {
+    font-size: 0.8rem;
+    color: var(--gray-500);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.doc-card-type {
+    font-size: 0.7rem;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 4px;
+    text-transform: uppercase;
+    flex-shrink: 0;
+}
+
+.doc-card-arrow {
+    color: var(--gray-500);
+    flex-shrink: 0;
+    transition: var(--transition);
+}
+
+.doc-card-arrow svg {
+    width: 18px;
+    height: 18px;
+}
+
+.doc-card:hover .doc-card-arrow {
+    color: var(--primary);
+    transform: translateX(-4px);
+}
+
+.docs-empty {
+    text-align: center;
+    padding: 40px 20px;
+    color: var(--gray-500);
+    background: var(--white);
+    border-radius: var(--radius);
+    border: 2px dashed var(--gray-200);
+}
+
+.docs-empty svg {
+    width: 48px;
+    height: 48px;
+    margin-bottom: 12px;
+    opacity: 0.4;
+}
+
+/* File Type Picker (Admin) */
+.file-type-picker {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.file-type-option {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    border: 2px solid var(--gray-200);
+    border-radius: 10px;
+    cursor: pointer;
+    transition: var(--transition);
+    background: var(--white);
+    font-size: 0.85rem;
+    font-weight: 500;
+    font-family: inherit;
+}
+
+.file-type-option:hover {
+    border-color: var(--gray-500);
+}
+
+.file-type-option.selected {
+    border-color: var(--primary);
+    background: var(--primary-bg);
+    color: var(--primary-dark);
+}
+
+.file-type-option svg {
+    width: 20px;
+    height: 20px;
 }
 
 .cards-grid {
@@ -747,6 +904,11 @@ body.ar .title-highlight {
 
     .hero-image {
         max-height: 30vh;
+    }
+
+    .portal-columns {
+        grid-template-columns: 1fr;
+        gap: 32px;
     }
 }
 

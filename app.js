@@ -57,6 +57,40 @@ const ICONS = {
     check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>'
 };
 
+// --- File Type Icons ---
+const FILE_TYPES = {
+    pdf: {
+        label: 'PDF',
+        labelAr: 'PDF',
+        color: '#DC2626',
+        icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M9 15v-2h1.5a1.5 1.5 0 0 1 0 3H9z"/></svg>'
+    },
+    ppt: {
+        label: 'PPT',
+        labelAr: 'PPT',
+        color: '#EA580C',
+        icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><rect x="8" y="13" width="8" height="4" rx="1"/></svg>'
+    },
+    doc: {
+        label: 'DOC',
+        labelAr: 'DOC',
+        color: '#2563EB',
+        icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>'
+    },
+    xls: {
+        label: 'XLS',
+        labelAr: 'XLS',
+        color: '#16A34A',
+        icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="12" y2="17"/><line x1="12" y1="13" x2="8" y2="17"/></svg>'
+    },
+    other: {
+        label: 'קובץ',
+        labelAr: 'ملف',
+        color: '#6B7280',
+        icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>'
+    }
+};
+
 // --- Default Links ---
 const DEFAULT_LINKS = [
     {
@@ -110,6 +144,8 @@ let currentLang = 'he';
 let selectedIcon = 'globe';
 let selectedColor = '#C8842E';
 let links = [];
+let documents = [];
+let selectedFileType = 'pdf';
 
 // --- DOM Elements ---
 const loginScreen = document.getElementById('login-screen');
@@ -128,6 +164,10 @@ const addLinkForm = document.getElementById('add-link-form');
 const adminLinksList = document.getElementById('admin-links-list');
 const iconPicker = document.getElementById('icon-picker');
 const colorPicker = document.getElementById('color-picker');
+const docsGrid = document.getElementById('docs-grid');
+const addDocForm = document.getElementById('add-doc-form');
+const adminDocsList = document.getElementById('admin-docs-list');
+const fileTypePicker = document.getElementById('file-type-picker');
 
 // --- Helpers ---
 function hexToRgba(hex, alpha) {
@@ -316,6 +356,151 @@ function deleteLink(id) {
     }
 }
 
+// --- Documents Management ---
+function loadDocuments() {
+    const stored = localStorage.getItem('portal-documents');
+    if (stored) {
+        documents = JSON.parse(stored);
+    } else {
+        documents = [];
+    }
+}
+
+function saveDocuments() {
+    localStorage.setItem('portal-documents', JSON.stringify(documents));
+}
+
+// --- Render Document Cards (Portal) ---
+function renderDocuments() {
+    const isArabic = currentLang === 'ar';
+
+    if (documents.length === 0) {
+        docsGrid.innerHTML = `
+            <div class="docs-empty">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                    <polyline points="14 2 14 8 20 8"/>
+                </svg>
+                <p>${isArabic ? 'لا توجد مستندات بعد' : 'אין מסמכים עדיין'}</p>
+            </div>`;
+        return;
+    }
+
+    docsGrid.innerHTML = documents.map(doc => {
+        const ft = FILE_TYPES[doc.fileType] || FILE_TYPES.other;
+        const bgLight = hexToRgba(ft.color, 0.1);
+        const hasImage = doc.image && doc.image.trim();
+        const iconContent = hasImage
+            ? `<img src="${doc.image}" alt="" onerror="this.parentElement.innerHTML='${ft.icon.replace(/'/g, "\\'")}';">`
+            : ft.icon;
+        const typeLabel = doc.fileType !== 'other' ? doc.fileType.toUpperCase() : '';
+
+        return `
+        <a href="${doc.url}" target="_blank" rel="noopener noreferrer" class="doc-card">
+            <div class="doc-card-icon" style="background: ${bgLight}; color: ${ft.color}">
+                ${iconContent}
+            </div>
+            <div class="doc-card-info">
+                <div class="doc-card-name">${isArabic ? doc.nameAr : doc.nameHe}</div>
+                ${(isArabic ? doc.descAr : doc.descHe) ? `<div class="doc-card-desc">${isArabic ? doc.descAr : doc.descHe}</div>` : ''}
+            </div>
+            ${typeLabel ? `<span class="doc-card-type" style="background: ${bgLight}; color: ${ft.color}">${typeLabel}</span>` : ''}
+            <div class="doc-card-arrow">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+                    <polyline points="15 3 21 3 21 9"/>
+                    <line x1="10" y1="14" x2="21" y2="3"/>
+                </svg>
+            </div>
+        </a>`;
+    }).join('');
+}
+
+// --- Render Admin Documents List ---
+function renderAdminDocuments() {
+    const isArabic = currentLang === 'ar';
+    if (documents.length === 0) {
+        adminDocsList.innerHTML = `<div class="empty-state"><p>${isArabic ? 'لا توجد مستندات' : 'אין מסמכים'}</p></div>`;
+        return;
+    }
+    adminDocsList.innerHTML = documents.map(doc => {
+        const ft = FILE_TYPES[doc.fileType] || FILE_TYPES.other;
+        const bgLight = hexToRgba(ft.color, 0.1);
+        const hasImage = doc.image && doc.image.trim();
+        const iconContent = hasImage
+            ? `<img src="${doc.image}" alt="" style="width:28px;height:28px;object-fit:cover;border-radius:4px">`
+            : ft.icon;
+
+        return `
+        <div class="admin-link-item">
+            <div class="admin-link-color-dot" style="background: ${ft.color}"></div>
+            <div class="admin-link-icon" style="background: ${bgLight}; color: ${ft.color}">
+                ${iconContent}
+            </div>
+            <div class="admin-link-info">
+                <strong>${isArabic ? doc.nameAr : doc.nameHe}</strong>
+                <small>${doc.url}</small>
+            </div>
+            <button class="admin-link-delete" onclick="deleteDocument('${doc.id}')" title="${isArabic ? 'حذف' : 'מחיקה'}">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+                </svg>
+            </button>
+        </div>`;
+    }).join('');
+}
+
+// --- File Type Picker ---
+function renderFileTypePicker() {
+    const isArabic = currentLang === 'ar';
+    fileTypePicker.innerHTML = Object.entries(FILE_TYPES).map(([key, ft]) =>
+        `<div class="file-type-option ${key === selectedFileType ? 'selected' : ''}"
+              onclick="selectFileType('${key}')">
+            ${ft.icon}
+            <span>${isArabic ? ft.labelAr : ft.label}</span>
+        </div>`
+    ).join('');
+}
+
+function selectFileType(type) {
+    selectedFileType = type;
+    renderFileTypePicker();
+}
+
+// --- Add Document ---
+addDocForm.addEventListener('submit', function (e) {
+    e.preventDefault();
+    const newDoc = {
+        id: generateId(),
+        nameHe: document.getElementById('doc-name-he').value.trim(),
+        nameAr: document.getElementById('doc-name-ar').value.trim(),
+        descHe: document.getElementById('doc-desc-he').value.trim(),
+        descAr: document.getElementById('doc-desc-ar').value.trim(),
+        url: document.getElementById('doc-url').value.trim(),
+        fileType: selectedFileType,
+        image: document.getElementById('doc-image').value.trim()
+    };
+    documents.push(newDoc);
+    saveDocuments();
+    renderDocuments();
+    renderAdminDocuments();
+    addDocForm.reset();
+    selectedFileType = 'pdf';
+    renderFileTypePicker();
+});
+
+// --- Delete Document ---
+function deleteDocument(id) {
+    const isArabic = currentLang === 'ar';
+    const confirmMsg = isArabic ? 'هل أنت متأكد من حذف هذا المستند؟' : 'האם אתה בטוח שברצונך למחוק מסמך זה?';
+    if (confirm(confirmMsg)) {
+        documents = documents.filter(d => d.id !== id);
+        saveDocuments();
+        renderDocuments();
+        renderAdminDocuments();
+    }
+}
+
 // --- Login ---
 loginForm.addEventListener('submit', function (e) {
     e.preventDefault();
@@ -356,8 +541,10 @@ function openAdminLogin() {
         adminLoginView.classList.add('hidden');
         adminPanelView.classList.remove('hidden');
         renderAdminLinks();
+        renderAdminDocuments();
         renderIconPicker();
         renderColorPicker();
+        renderFileTypePicker();
         updatePreview();
     } else {
         adminLoginView.classList.remove('hidden');
@@ -370,6 +557,7 @@ function backToPortal() {
     adminScreen.classList.add('hidden');
     portalScreen.classList.remove('hidden');
     renderCards();
+    renderDocuments();
     applyLanguage();
 }
 
@@ -384,8 +572,10 @@ adminLoginForm.addEventListener('submit', function (e) {
         adminPasswordInput.value = '';
         adminErrorMsg.classList.remove('visible');
         renderAdminLinks();
+        renderAdminDocuments();
         renderIconPicker();
         renderColorPicker();
+        renderFileTypePicker();
         updatePreview();
         applyLanguage();
     } else {
@@ -402,8 +592,11 @@ function toggleLanguage() {
     currentLang = currentLang === 'he' ? 'ar' : 'he';
     applyLanguage();
     renderCards();
+    renderDocuments();
     if (!adminPanelView.classList.contains('hidden')) {
         renderAdminLinks();
+        renderAdminDocuments();
+        renderFileTypePicker();
         updatePreview();
     }
 }
@@ -435,5 +628,7 @@ if (sessionStorage.getItem('authenticated') === 'true') {
 
 // --- Init ---
 loadLinks();
+loadDocuments();
 renderCards();
+renderDocuments();
 applyLanguage();

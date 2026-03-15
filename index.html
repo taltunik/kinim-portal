@@ -60,9 +60,19 @@
         </header>
 
         <main class="portal-main">
-            <h2 class="section-title" data-he="המערכות שלי" data-ar="أنظمتي">המערכות שלי</h2>
-            <div id="cards-grid" class="cards-grid">
-                <!-- Cards rendered dynamically by JS -->
+            <div class="portal-columns">
+                <div class="portal-col-links">
+                    <h2 class="section-title" data-he="המערכות שלי" data-ar="أنظمتي">המערכות שלי</h2>
+                    <div id="cards-grid" class="cards-grid">
+                        <!-- Cards rendered dynamically by JS -->
+                    </div>
+                </div>
+                <div class="portal-col-docs">
+                    <h2 class="section-title" data-he="מסמכים וקבצים" data-ar="مستندات وملفات">מסמכים וקבצים</h2>
+                    <div id="docs-grid" class="docs-grid">
+                        <!-- Document cards rendered dynamically by JS -->
+                    </div>
+                </div>
             </div>
         </main>
 
@@ -104,8 +114,8 @@
                             <img src="noal-logo.png" alt="סמל נעל" class="noal-emblem-small">
                         </div>
                         <div class="header-text">
-                            <h1 data-he="ניהול קישורים" data-ar="إدارة الروابط">ניהול קישורים</h1>
-                            <p data-he="הוספה, עריכה ומחיקה של מערכות" data-ar="إضافة وتعديل وحذف الأنظمة">הוספה, עריכה ומחיקה של מערכות</p>
+                            <h1 data-he="ניהול תוכן" data-ar="إدارة المحتوى">ניהול תוכן</h1>
+                            <p data-he="קישורים, מסמכים וקבצים" data-ar="روابط ومستندات وملفات">קישורים, מסמכים וקבצים</p>
                         </div>
                     </div>
                     <div class="header-left">
@@ -172,6 +182,50 @@
                 <section class="admin-section">
                     <h2 data-he="קישורים קיימים" data-ar="الروابط الحالية">קישורים קיימים</h2>
                     <div id="admin-links-list" class="admin-links-list"></div>
+                </section>
+
+                <section class="admin-section admin-add-card">
+                    <h2 data-he="הוספת מסמך חדש" data-ar="إضافة مستند جديد">הוספת מסמך חדש</h2>
+                    <form id="add-doc-form">
+                        <div class="admin-form-row">
+                            <div class="input-group">
+                                <label data-he="שם בעברית" data-ar="الاسم بالعبرية">שם בעברית</label>
+                                <input type="text" id="doc-name-he" required>
+                            </div>
+                            <div class="input-group">
+                                <label data-he="שם בערבית" data-ar="الاسم بالعربية">שם בערבית</label>
+                                <input type="text" id="doc-name-ar" required dir="rtl">
+                            </div>
+                        </div>
+                        <div class="admin-form-row">
+                            <div class="input-group">
+                                <label data-he="תיאור בעברית (לא חובה)" data-ar="الوصف بالعبرية (اختياري)">תיאור בעברית (לא חובה)</label>
+                                <input type="text" id="doc-desc-he">
+                            </div>
+                            <div class="input-group">
+                                <label data-he="תיאור בערבית (לא חובה)" data-ar="الوصف بالعربية (اختياري)">תיאור בערבית (לא חובה)</label>
+                                <input type="text" id="doc-desc-ar" dir="rtl">
+                            </div>
+                        </div>
+                        <div class="input-group">
+                            <label data-he="קישור OneDrive" data-ar="رابط OneDrive">קישור OneDrive</label>
+                            <input type="url" id="doc-url" required dir="ltr" placeholder="https://onedrive.live.com/...">
+                        </div>
+                        <div class="input-group">
+                            <label data-he="סוג קובץ" data-ar="نوع الملف">סוג קובץ</label>
+                            <div class="file-type-picker" id="file-type-picker"></div>
+                        </div>
+                        <div class="input-group">
+                            <label data-he="תמונה ממוזערת (כתובת URL - לא חובה)" data-ar="صورة مصغرة (عنوان URL - اختياري)">תמונה ממוזערת (כתובת URL - לא חובה)</label>
+                            <input type="url" id="doc-image" dir="ltr" placeholder="https://example.com/thumbnail.png">
+                            <small class="input-hint" data-he="אם תוסיף תמונה, היא תופיע במקום אייקון סוג הקובץ" data-ar="إذا أضفت صورة، ستظهر بدلاً من أيقونة نوع الملف">אם תוסיף תמונה, היא תופיע במקום אייקון סוג הקובץ</small>
+                        </div>
+                        <button type="submit" class="login-btn add-btn" data-he="הוסף מסמך" data-ar="أضف مستند">הוסף מסמך</button>
+                    </form>
+                </section>
+                <section class="admin-section">
+                    <h2 data-he="מסמכים קיימים" data-ar="المستندات الحالية">מסמכים קיימים</h2>
+                    <div id="admin-docs-list" class="admin-links-list"></div>
                 </section>
             </main>
         </div>
